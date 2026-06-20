@@ -1,0 +1,41 @@
+{
+  "camera": {
+    "backend": "opencv",
+    "index": 0,
+    "width": 640,
+    "height": 480,
+    "fps": 15
+  },
+  "serial": {
+    "port": "/dev/ttyUSB0",
+    "baudrate": 115200,
+    "timeout_s": 0.2,
+    "dry_run": true
+  },
+  "planner": {
+    "speed": 120,
+    "min_speed": 80,
+    "max_speed": 180,
+    "turn_ratio": 55,
+    "center_deadband": 0.16,
+    "too_close_area_ratio": 0.46,
+    "target_lost_timeout_s": 0.7,
+    "command_interval_s": 0.15,
+    "smoothing_alpha": 0.35,
+    "candidate_frames": 3
+  },
+  "yolo": {
+    "model_path": "RaspberryPi/models/cyber_pet_ncnn_model",
+    "confidence_threshold": 0.35,
+    "classes": [
+      "person",
+      "hand",
+      "umbrella",
+      "bag",
+      "obstacle"
+    ]
+  },
+  "detector": "hog",
+  "show_debug": false,
+  "no_display": false
+}

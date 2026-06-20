@@ -1,0 +1,22 @@
+{
+  "serial": {
+    "port": "COM5",
+    "baudrate": 115200,
+    "timeout_s": 0.2,
+    "dry_run": false,
+    "open_retries": 3,
+    "open_retry_delay_s": 1.5,
+    "post_close_delay_s": 1.0
+  },
+  "speed": 120,
+  "send_interval_s": 0.05,
+  "exit_key": "esc",
+  "keys": {
+    "forward": "up",
+    "backward": "down",
+    "left": "left",
+    "right": "right",
+    "rotate_left": "q",
+    "rotate_right": "e"
+  }
+}
