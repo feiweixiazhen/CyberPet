@@ -29,9 +29,8 @@ class OpenCVCamera:
         self._capture.set(cv2.CAP_PROP_FPS, self.config.fps)
 
         if not self._capture.isOpened():
-            raise RuntimeError(f"Unable to open camera index {self.config.index}")
+            raise RuntimeError("Unable to open camera index " + str(self.config.index))
 
-        # Warm-up: discard a few frames so the camera is ready for read()
         for _ in range(5):
             ok, _ = self._capture.read()
             if ok:
@@ -42,10 +41,12 @@ class OpenCVCamera:
         if self._capture is None:
             raise RuntimeError("Camera is not open")
 
+        import cv2
         ok, image = self._capture.read()
         if not ok or image is None:
             raise RuntimeError("Unable to read frame from camera")
 
+        image = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
         height, width = image.shape[:2]
         return Frame(image=image, width=width, height=height)
 
@@ -90,4 +91,4 @@ def create_camera(config: CameraConfig):
         return OpenCVCamera(config)
     if config.backend == "picamera2":
         return Picamera2Camera(config)
-    raise ValueError("Unsupported camera backend. Use 'opencv' or 'picamera2'.")
+    raise ValueError("Unsupported camera backend. Use opencv or picamera2.")

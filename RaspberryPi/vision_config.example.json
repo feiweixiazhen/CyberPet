@@ -17,6 +17,7 @@
     "min_speed": 80,
     "max_speed": 180,
     "turn_ratio": 55,
+    "target_label": "person",
     "center_deadband": 0.16,
     "too_close_area_ratio": 0.46,
     "target_lost_timeout_s": 0.7,
@@ -24,18 +25,18 @@
     "smoothing_alpha": 0.35,
     "candidate_frames": 3
   },
-  "yolo": {
-    "model_path": "RaspberryPi/models/cyber_pet_ncnn_model",
+  "hailo": {
+    "hef_path": "/usr/share/hailo-models/yolov8s_h8l.hef",
+    "labels_path": "RaspberryPi/models/coco_classes.json",
     "confidence_threshold": 0.35,
-    "classes": [
-      "person",
-      "hand",
-      "umbrella",
-      "bag",
-      "obstacle"
-    ]
+    "rpicam_bin": "rpicam-hello",
+    "post_process_json": "RaspberryPi/models/hailo_udp_output.json",
+    "udp_port": 12347,
+    "input_width": 640,
+    "input_height": 640,
+    "max_boxes": 100
   },
-  "detector": "hog",
+  "detector": "hailo",
   "show_debug": false,
   "no_display": false
 }

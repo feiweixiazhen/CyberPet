@@ -29,6 +29,7 @@ class PlannerConfig:
     min_speed: int = 80
     max_speed: int = 180
     turn_ratio: int = 55
+    target_label: str = ""
     center_deadband: float = 0.16
     too_close_area_ratio: float = 0.46
     target_lost_timeout_s: float = 0.7
@@ -43,6 +44,20 @@ class YoloConfig:
     confidence_threshold: float = 0.35
     classes: tuple[str, ...] = ("person", "hand", "umbrella", "bag", "obstacle")
 
+@dataclass(frozen=True)
+class HailoConfig:
+    hef_path: str = "/usr/share/hailo-models/yolov8s_h8l.hef"
+    labels_path: str = "RaspberryPi/models/coco_classes.json"
+    confidence_threshold: float = 0.35
+    nms_iou_threshold: float = 0.45
+    input_width: int = 640
+    input_height: int = 640
+    max_boxes: int = 100
+    # rpicam-apps UDP subprocess mode
+    rpicam_bin: str = "rpicam-hello"
+    post_process_json: str = "RaspberryPi/models/hailo_udp_output.json"
+    udp_port: int = 12347
+    show_preview: bool = True
 
 @dataclass(frozen=True)
 class VisionConfig:
@@ -50,7 +65,8 @@ class VisionConfig:
     serial: SerialConfig = SerialConfig()
     planner: PlannerConfig = PlannerConfig()
     yolo: YoloConfig = YoloConfig()
-    detector: str = "hog"
+    hailo: HailoConfig = HailoConfig()
+    detector: str = "hailo"
     show_debug: bool = False
     no_display: bool = False
 
@@ -70,7 +86,8 @@ def load_config(path: str | None) -> VisionConfig:
         serial=SerialConfig(**_section(raw, "serial")),
         planner=PlannerConfig(**_section(raw, "planner")),
         yolo=YoloConfig(**_section(raw, "yolo")),
-        detector=raw.get("detector", "hog"),
+        hailo=HailoConfig(**_section(raw, "hailo")),
+        detector=raw.get("detector", "hailo"),
         show_debug=bool(raw.get("show_debug", False)),
         no_display=bool(raw.get("no_display", False)),
     )

@@ -35,7 +35,7 @@ class MotionPlanner:
 
     def plan(self, event: VisionEvent) -> PlannerResult:
         now = time.monotonic()
-        target = self._select_person(event.detections)
+        target = self._select_target(event.detections, self.config.target_label)
 
         if target is None:
             if self.state == TrackerState.TRACKING and now - self._last_seen_s < self.config.target_lost_timeout_s:
@@ -96,8 +96,11 @@ class MotionPlanner:
         return max(self.config.min_speed, min(self.config.max_speed, speed))
 
     @staticmethod
-    def _select_person(detections: list[Detection]) -> Detection | None:
-        people = [d for d in detections if d.label == "person"]
-        if not people:
+    def _select_target(detections: list[Detection], target_label: str = "") -> Detection | None:
+        if target_label:
+            matched = [d for d in detections if d.label == target_label]
+        else:
+            matched = detections
+        if not matched:
             return None
-        return max(people, key=lambda item: item.area)
+        return max(matched, key=lambda item: item.area)
